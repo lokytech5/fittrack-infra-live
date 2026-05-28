@@ -1,5 +1,5 @@
 module "network" {
-  source       = "git::ssh://git@github.com/lokytech5/fittrack-terraform-modules.git//modules/network?ref=v0.1.0"
+  source       = "git::https://git@github.com/lokytech5/fittrack-terraform-modules.git//modules/network?ref=v0.1.0"
   project_name = "fitTrack-prod"
   vpc_cidr     = "10.0.0.0/16"
 
@@ -32,7 +32,7 @@ module "network" {
 }
 
 module "ec2" {
-  source             = "git::ssh://git@github.com/lokytech5/fittrack-terraform-modules.git//modules/ec2?ref=v0.1.0"
+  source             = "git::https://git@github.com/lokytech5/fittrack-terraform-modules.git//modules/ec2?ref=v0.1.0"
   project_name       = "fitTrack-prod"
   instance_type      = "t3.small"
   subnet_id          = module.network.private_subnet_ids["a"]
@@ -41,7 +41,7 @@ module "ec2" {
 }
 
 module "s3" {
-  source        = "git::ssh://git@github.com/lokytech5/fittrack-terraform-modules.git//modules/s3?ref=v0.1.0"
+  source        = "git::https://git@github.com/lokytech5/fittrack-terraform-modules.git//modules/s3?ref=v0.1.0"
   project_name  = "fitTrack-prod"
   environment   = "prod"
   bucket_name   = "fittrack-prod-media-uploads-1234567890"
